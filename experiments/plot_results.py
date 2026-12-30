@@ -25,6 +25,7 @@ import argparse
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -50,7 +51,8 @@ def load_eval(exp_dir, column):
 def load_train(exp_dir, bin_size):
     """Retorno medio de los episodios de entrenamiento que terminan en cada ventana de pasos."""
     rows = []
-    for f in sorted(Path(exp_dir).glob("seed_*/train_episodes.csv"), key=lambda f: int(f.parent.name.split("_")[1])):
+    files = Path(exp_dir).glob("seed_*/train_episodes.csv")
+    for f in sorted(files, key=lambda f: int(f.parent.name.split("_")[1])):
         df = pd.read_csv(f)
         df["bin"] = ((df["step"] - 1) // bin_size + 1) * bin_size
         rows.append(df.groupby("bin")["episode_return"].mean().rename(f.parent.name))
@@ -93,7 +95,7 @@ def main():
     fig, ax = plt.subplots(figsize=(6.4, 3.8), dpi=200)
     style(ax)
 
-    for i, (exp, label) in enumerate(zip(args.exps, labels)):
+    for i, (exp, label) in enumerate(zip(args.exps, labels, strict=False)):
         c = COLORS[i % len(COLORS)]
         if args.mode == "eval":
             x, Y = load_eval(exp, "eval_mean")

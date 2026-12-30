@@ -3,7 +3,8 @@ Tabla resumen de la evaluacion final (100 episodios greedy por semilla).
 
 Uso:
   python -m experiments.summarize results/cartpole_dqn
-  python -m experiments.summarize results/lunarlander_dqn results/lunarlander_ddqn --out results/tier3_summary.csv
+  python -m experiments.summarize results/lunarlander_dqn results/lunarlander_ddqn \
+      --out results/tier3_summary.csv
 
 Columnas:
   final_mean_across_seeds  media de las medias de cada semilla
@@ -22,7 +23,8 @@ import pandas as pd
 
 
 def summarize(exp_dir):
-    runs = [json.load(open(f)) for f in sorted(Path(exp_dir).glob("seed_*/final.json"), key=lambda f: int(f.parent.name.split("_")[1]))]
+    files = sorted(Path(exp_dir).glob("seed_*/final.json"), key=lambda f: int(f.parent.name.split("_")[1]))
+    runs = [json.loads(f.read_text()) for f in files]
     if not runs:
         raise SystemExit(f"No hay final.json en {exp_dir}")
     means = np.array([r["final_mean"] for r in runs])

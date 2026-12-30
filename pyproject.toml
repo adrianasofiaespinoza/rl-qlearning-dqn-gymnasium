@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+# SIM108: the explicit if/else in the Q-learning update is kept on purpose (easier to read).
+# SIM115: the training scripts keep their CSV log files open for the whole run.
+ignore = ["SIM108", "SIM115"]

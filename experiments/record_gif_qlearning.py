@@ -27,7 +27,7 @@ def main():
     args = p.parse_args()
 
     run = Path(args.run)
-    cfg = json.load(open(run / "config.json"))
+    cfg = json.loads((run / "config.json").read_text())
     Q = np.load(run / "q_table.npy")
     n_bins = cfg["n_bins"]
 

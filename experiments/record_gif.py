@@ -28,7 +28,7 @@ def main():
     args = p.parse_args()
 
     run = Path(args.run)
-    cfg = json.load(open(run / "config.json"))
+    cfg = json.loads((run / "config.json").read_text())
     env = gym.make(cfg["env_id"], render_mode="rgb_array")
     agent = DQNAgent(env.observation_space.shape[0], env.action_space.n, cfg, np.random.default_rng(0))
     agent.load(run / args.model)

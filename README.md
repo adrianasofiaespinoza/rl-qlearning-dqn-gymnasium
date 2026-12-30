@@ -1,10 +1,31 @@
 # Tabular Q-learning and DQN on Gymnasium
 
+[![CI](https://github.com/adrianasofiaespinoza/rl-qlearning-dqn-gymnasium/actions/workflows/ci.yml/badge.svg)](https://github.com/adrianasofiaespinoza/rl-qlearning-dqn-gymnasium/actions/workflows/ci.yml)
+
 Reinforcement learning project for the *Intelligent Agents* course. It compares tabular Q-learning
 and DQN on CartPole-v1, studies DQN on LunarLander-v3, and evaluates whether Double DQN corrects the
-overestimation of Q-values. DQN is implemented from scratch in PyTorch.
+overestimation of Q-values. DQN is implemented from scratch in PyTorch, without ready-made RL agents.
 
 **Authors:** Tamya Chilcañan and Adriana Espinoza.
+
+<p>
+  <img src="results/gifs/lunarlander_dqn_seed42.gif" alt="DQN agent landing in LunarLander-v3" width="49%">
+  <img src="results/gifs/cartpole_qlearning_seed42.gif" alt="Q-learning agent balancing CartPole-v1" width="49%">
+</p>
+
+## Key results
+
+Final evaluation over 100 greedy episodes per seed, 3 seeds (full tables in [Results](#results)):
+
+- **CartPole-v1:** tabular Q-learning solved it with all 3 seeds (493.9 ± 5.1) in 0.5 min of
+  training; DQN solved it with 2 of 3 seeds (369.5 ± 184.5).
+- **LunarLander-v3:** the DQN baseline solved it with all 3 seeds (250.2 ± 9.3). Removing the
+  replay buffer dropped it to 98.1 ± 95.1 (0/3 solved); removing the target network, to 214.5 ± 31.1.
+- **Double DQN** improved CartPole-v1 (473.8 ± 37.1 vs. 369.5) and reduced the gap between the
+  estimated and the actual Q(s₀) (106.0 / 99.0 vs. 109.5 / 87.8). On LunarLander-v3 it did not
+  improve over DQN (240.8 ± 28.9 vs. 250.2 ± 9.3).
+
+## Project overview
 
 | Tier | Content | Environment |
 |---|---|---|
@@ -17,7 +38,7 @@ The paper is at [report/paper.pdf](report/paper.pdf).
 ## Structure
 
 ```text
-project/
+rl-qlearning-dqn-gymnasium/
 ├── agents/          Agents: dqn.py (DQN and variants) and tabular.py (Q-learning)
 ├── common/          Shared utilities: seeding, linear epsilon, evaluation, configuration
 ├── experiments/     Training, summary, plotting and GIF scripts
@@ -25,6 +46,8 @@ project/
 ├── notebooks/       Explanatory notebooks for Tier 1 and Tier 3
 ├── results/         Results per experiment, figures/, gifs/ and *_summary.csv
 ├── report/          Paper: main.tex, figures/ and paper.pdf
+├── tests/           Unit tests (pytest)
+├── pyproject.toml   Ruff and pytest configuration
 ├── requirements.txt Dependencies with exact versions
 └── README.md
 ```
@@ -52,14 +75,25 @@ sudo pacman -S --needed swig base-devel
 Then:
 
 ```bash
-git clone https://github.com/adrianasofiaespinoza/proyecto_agentesinteligentes.git
-cd proyecto_agentesinteligentes
+git clone https://github.com/adrianasofiaespinoza/rl-qlearning-dqn-gymnasium.git
+cd rl-qlearning-dqn-gymnasium
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 Run all commands **from the project root**.
+
+### Tests and lint
+
+The tests cover the replay buffer, the ε schedule, the Q-network, the DQN and Double DQN TD targets
+and the tabular Q-learning update. They do not need Box2D, so a CPU-only PyTorch is enough:
+
+```bash
+pip install pytest ruff
+pytest -q
+ruff check .
+```
 
 ## Common protocol
 
@@ -283,10 +317,3 @@ Any hyperparameter can be changed without editing the JSON, for example:
 ## Hardware
 
 All runs used CPU only, on a laptop with 16 threads and 16 GB of RAM. Each process used one thread.
-
-## Use of generative AI
-
-T. Chilcañan used ChatGPT (OpenAI) to support the implementation, debugging and analysis of
-Q-learning; A. Espinoza used Claude (Anthropic) to implement DQN and its variants, the experiment
-and plotting scripts, to reproduce Q-learning with the shared protocol, to diagnose results and to
-draft the paper.

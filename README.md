@@ -317,3 +317,9 @@ Any hyperparameter can be changed without editing the JSON, for example:
 ## Hardware
 
 All runs used CPU only, on a laptop with 16 threads and 16 GB of RAM. Each process used one thread.
+
+## My role
+
+Team project with Tamya Chilcañan. Tamya implemented tabular Q-learning. I implemented DQN and its
+variants (Double DQN, Dueling, ablations), the experiment and plotting scripts, reproduced Q-learning
+with the shared protocol, and drafted the paper.

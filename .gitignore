@@ -13,3 +13,5 @@ logs/
 *.aux
 *.log
 *.out
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        # CPU-only PyTorch wheel (much smaller); the tests do not need Box2D or rendering.
+        run: |
+          pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==2.5.3 gymnasium==1.4.0 pandas==3.1.0 matplotlib==3.11.2 pytest ruff
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
